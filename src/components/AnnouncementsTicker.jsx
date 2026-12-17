@@ -76,18 +76,18 @@ export default function AnnouncementsTicker({ onAnnouncementClick }) {
   return (
     <div
       aria-label="Latest academy announcements"
-      className="w-full bg-[#151515] text-[#F5F0E8] border-y border-[#B99A63]/30 overflow-hidden flex items-stretch shadow-md select-none group relative"
+      className="w-full bg-gradient-to-r from-[#141214] via-[#2a0f1c] to-[#141214] text-[#f3ede4] border-y border-[#c9ab6c]/30 overflow-hidden flex items-stretch shadow-sm select-none group relative"
     >
       {/* Left Fixed Badge */}
       <button
         type="button"
         onClick={handleClick}
         title="View Announcements"
-        className="shrink-0 z-10 bg-[#B99A63] hover:bg-[#cca86d] text-[#151515] px-3 sm:px-5 py-2.5 sm:py-3 flex items-center gap-1.5 sm:gap-2 font-extrabold text-[11px] sm:text-xs uppercase tracking-wider shadow-lg cursor-pointer transition-all active:scale-95"
+        className="shrink-0 z-10 bg-[#c9ab6c] hover:bg-[#d6ba7e] text-[#161214] px-3 sm:px-5 py-2.5 sm:py-3 flex items-center gap-1.5 sm:gap-2 font-medium text-[11px] sm:text-xs uppercase tracking-[0.14em] cursor-pointer transition-colors active:scale-95"
       >
-        <span className="w-2 h-2 rounded-full bg-[#151515] animate-ping" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#2a0f1c] animate-pulse" />
         <Bell className="w-3.5 h-3.5 hidden xs:inline" />
-        <span className="font-serif-luxury font-black">Announcements</span>
+        <span className="font-serif-luxury font-semibold tracking-wider">Announcements</span>
         <Calendar className="w-3 h-3 opacity-70 hidden sm:inline" />
       </button>
 

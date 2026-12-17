@@ -3,6 +3,7 @@ import { AcademyProvider, useAcademy } from "./context/AcademyContext";
 import { Shield, GraduationCap } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import LogoPreloader, { ScrollProgressRail } from "./components/LogoPreloader";
 import Toast from "./components/Toast";
 import CourseDetailsModal from "./components/CourseDetailsModal";
 import LightboxModal from "./components/LightboxModal";
@@ -127,7 +128,9 @@ function AppContent() {
   const isPortal = currentPage === "admin" || currentPage === "student-portal";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E8] text-[#151515] font-sans selection:bg-[#B99A63]/30 selection:text-[#151515]">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#161214] font-sans selection:bg-[#C9AB6C]/30 selection:text-[#161214]">
+      {!isPortal && <LogoPreloader />}
+      {!isPortal && <ScrollProgressRail />}
       {/* Luxury Magnetic Follower Cursor (Desktop) */}
 
       {/* Sticky Navigation (Hidden inside portals) */}

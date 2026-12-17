@@ -122,11 +122,11 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-[#F5F0E8] text-[#151515] selection:bg-[#B99A63]/30 selection:text-[#151515] overflow-x-hidden">
+    <div className="bg-[#FAF7F2] text-[#161214] selection:bg-[#C9AB6C]/30 selection:text-[#161214] overflow-x-hidden">
       {/* ─────────────────────────────────────────────────────────────
           1. CINEMATIC HERO SECTION: Full-Bleed Performance Video Background
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[100dvh] lg:min-h-[88vh] flex flex-col justify-center pt-8 xs:pt-10 sm:pt-14 lg:pt-16 pb-4 xs:pb-5 sm:pb-6 px-3.5 sm:px-6 lg:px-8 border-b border-[#B99A63]/30 overflow-hidden bg-[#151515] text-[#F5F0E8]">
+      <section className="relative min-h-[100dvh] lg:min-h-[88vh] flex flex-col justify-center pt-8 xs:pt-10 sm:pt-14 lg:pt-16 pb-5 xs:pb-6 sm:pb-8 px-3.5 sm:px-6 lg:px-8 border-b border-[#c9ab6c]/25 overflow-hidden bg-[#110b0f] text-[#f3ede4]">
         {/* Full-Bleed Ambient Performance Video Background */}
         <EditableMedia
           section="hero"
@@ -138,10 +138,11 @@ export default function Home() {
         />
 
         {/* Multi-Stop Luxury Dual-Tone Gradient Vignette Overlay (Ensures crystal-clear text contrast on mobile & desktop) */}
-        <div className="absolute inset-0 bg-[#151515]/70 sm:bg-transparent pointer-events-none z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#151515]/95 via-[#151515]/80 to-[#151515]/50 sm:bg-gradient-to-r sm:from-[#151515]/95 sm:via-[#24050B]/85 sm:to-[#151515]/65 pointer-events-none z-10" />
+        <div className="absolute inset-0 bg-[#110b0f]/60 sm:bg-transparent pointer-events-none z-10" />
+        <div className="hidden lg:block absolute left-6 xl:left-14 top-1/2 -translate-y-1/2 font-serif-luxury text-[8rem] xl:text-[11rem] font-normal tracking-[0.2em] text-[#c9ab6c]/[0.05] select-none pointer-events-none z-10">RAGAS</div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#110b0f]/95 via-[#141214]/75 to-[#110b0f]/45 sm:bg-[radial-gradient(ellipse_at_75%_22%,rgba(92,26,52,0.58),rgba(20,18,20,0.88)_55%,#110b0f_100%)] pointer-events-none z-10" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.15)_0%,rgba(21,21,21,0.8)_85%)] pointer-events-none z-10" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#F5F0E8] via-[#151515]/80 to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#FAF7F2] via-[#110b0f]/70 to-transparent pointer-events-none z-10" />
 
         {/* Stage Gold Particles Background Canvas & Parallax Sacred Temple Yantra */}
         <GoldParticlesCanvas count={42} className="opacity-75 z-10" />
@@ -153,10 +154,11 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-14 items-center">
             {/* Left Headline & Pitch */}
             <AnimatedSection animation="fade-up" className="lg:col-span-7 text-left space-y-3 xs:space-y-4 sm:space-y-5">
-              <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-[#F5F0E8] leading-[1.08] font-serif-luxury drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+              <div className="eyebrow-gold !text-[10px] sm:!text-[11px] flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#c9ab6c]" /><span>DancingRagas &bull; Online &amp; Studio Academy</span></div>
+              <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium tracking-tight text-[#f3ede4] leading-[1.08] font-serif-luxury drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
                 <EditableText section="hero" field="titleLine1" defaultValue="Your Passion." /> <br />
                 <EditableText section="hero" field="titleLine2" defaultValue="Your Pace." /> <br />
-                <span className="italic text-[#D4AF37]">
+                <span className="italic gt">
                   <EditableText section="hero" field="titleAccent" defaultValue="Your Personal Coach." />
                 </span>
               </h1>
@@ -167,7 +169,7 @@ export default function Home() {
                 field="subtitle"
                 defaultValue="A personal space for dance, music, and creative expression. Master Bharatanatyam, Carnatic music, or bespoke choreography, through online and studio classes or personalized mentorship mentored personally by Dr. Malavika M. Sunil."
                 multiline={true}
-                className="text-xs xs:text-sm sm:text-base lg:text-lg text-slate-100 leading-relaxed max-w-xl font-normal drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] block"
+                className="text-xs xs:text-sm sm:text-base lg:text-lg text-[#f3ede4]/85 leading-relaxed max-w-xl font-light drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] block"
               />
 
               {/* Two Required Prominent CTAs: Explore Classes & Meet the Artist */}
@@ -177,7 +179,7 @@ export default function Home() {
                     playGhungrooChime();
                     scrollToSection("services-section");
                   }}
-                  className="silk-zari-btn px-5 sm:px-8 py-3 sm:py-4 rounded-full bg-[#B99A63] hover:bg-[#cca86d] text-[#151515] font-bold text-xs sm:text-base shadow-xl shadow-[#B99A63]/30 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer tap-bounce"
+                  className="btn-calm-gold px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer tap-bounce"
                 >
                   <Compass className="w-4 h-4 text-[#151515]" />
                   <span>Explore Classes</span>
@@ -189,7 +191,7 @@ export default function Home() {
                     playGhungrooChime();
                     scrollToSection("artistic-journey");
                   }}
-                  className="silk-zari-gold-sweep px-5 sm:px-7 py-3 sm:py-4 rounded-full bg-[#151515]/80 hover:bg-[#252525] text-[#F5F0E8] border border-[#B99A63]/50 font-bold text-xs sm:text-base shadow-md backdrop-blur-md hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer tap-bounce"
+                  className="px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] text-[#f3ede4] border border-[#c9ab6c]/55 font-normal tracking-wide text-xs sm:text-sm backdrop-blur-md transition-all flex items-center justify-center gap-2 cursor-pointer tap-bounce"
                 >
                   <UserCheck className="w-4 h-4 text-[#B99A63]" />
                   <span>Meet the Artist</span>
@@ -214,15 +216,15 @@ export default function Home() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="p-2.5 xs:p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/10 hover:border-[#B99A63]/60 transition-all duration-300 hover:-translate-y-1 group text-left"
+                className="p-2.5 xs:p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-[#d4af37]/20 hover:border-[#c9ab6c]/55 transition-all duration-300 hover:-translate-y-0.5 group text-left"
               >
-                <div className="text-[9px] xs:text-[10px] font-mono tracking-widest text-[#B99A63] uppercase mb-0.5">
+                <div className="eyebrow-gold !text-[9px] xs:!text-[10px] mb-1">
                   {item.tag}
                 </div>
-                <div className="text-[11px] xs:text-xs sm:text-sm font-bold uppercase tracking-wider text-[#F5F0E8] group-hover:text-[#D4AF37] transition-colors leading-tight">
+                <div className="text-[11px] xs:text-xs sm:text-sm font-medium uppercase tracking-wider text-[#f3ede4] group-hover:text-[#dcc489] transition-colors leading-tight">
                   {item.title}
                 </div>
-                <p className="text-[10px] xs:text-[11px] sm:text-xs text-slate-300 mt-1 leading-snug">
+                <p className="text-[10px] xs:text-[11px] sm:text-xs text-[#f3ede4]/70 mt-1 leading-snug font-light">
                   {item.desc}
                 </p>
               </div>
@@ -256,14 +258,14 @@ export default function Home() {
       {/* ─────────────────────────────────────────────────────────────
           5. THE LEARNING EXPERIENCE: The Process Explained
       ───────────────────────────────────────────────────────────── */}
-      <section className="py-16 sm:py-24 lg:py-28 px-4 sm:px-8 border-b border-[#A9A49D]/20 bg-[#FAF7F2]">
+      <section className="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 border-b border-[#eadfce] bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto space-y-8 sm:space-y-12">
           <AnimatedSection animation="fade-up" className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151515] font-serif-luxury">
-              The Learning <span className="italic text-[#B99A63]">Experience</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#161214] font-serif-luxury">
+              <span className="eyebrow block mb-2">Pedagogy &amp; Guided Flow</span>The Learning <span className="italic gt-light">Experience</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
-              How our guided mentorship works — from your first trial consultation to stage mastery.
+            <p className="text-sm sm:text-base text-[#5b6478]">
+              How our guided mentorship works — from your first trial consultation to stage mastery.<span className="orn flex">✦</span>
             </p>
           </AnimatedSection>
 
@@ -298,14 +300,14 @@ export default function Home() {
               <AnimatedSection
                 key={step.step}
                 delay={idx * 60}
-                className="p-6 rounded-2xl bg-white border border-[#B99A63]/30 hover:border-[#B99A63] shadow-xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                className="card-editorial p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="text-2xl font-black text-[#B99A63] font-serif-luxury mb-3">
+                  <div className="text-2xl font-medium text-[#b99a5e] font-serif-luxury mb-3">
                     {step.step}
                   </div>
-                  <h4 className="text-base font-bold text-[#151515] font-serif-luxury mb-1.5">{step.title}</h4>
-                  <p className="text-xs text-slate-600 leading-relaxed font-normal">{step.desc}</p>
+                  <h4 className="text-base font-medium text-[#161214] font-serif-luxury mb-1.5">{step.title}</h4>
+                  <p className="text-xs text-[#5b6478] leading-relaxed font-normal">{step.desc}</p>
                 </div>
               </AnimatedSection>
             ))}
@@ -325,19 +327,19 @@ export default function Home() {
       {/* ─────────────────────────────────────────────────────────────
           8. STUDENT TESTIMONIALS: Genuine Student Feedback
       ───────────────────────────────────────────────────────────── */}
-      <section id="testimonials" className="py-16 sm:py-24 lg:py-28 px-4 sm:px-8 border-b border-[#A9A49D]/20 bg-[#FAF7F2]">
+      <section id="testimonials" className="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 border-b border-[#eadfce] bg-[#FAF7F2]">
         <div className="max-w-7xl mx-auto space-y-8 sm:space-y-12">
           <AnimatedSection animation="fade-up" className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151515] font-serif-luxury">
-              Student &amp; Parent <span className="italic text-[#B99A63]">Stories</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#161214] font-serif-luxury">
+              <span className="eyebrow block mb-2">Voices &amp; Transformations</span>Student &amp; Parent <span className="italic gt-light">Stories</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
-              What it feels like to learn directly from a dedicated private mentor.
+            <p className="text-sm sm:text-base text-[#5b6478]">
+              What it feels like to learn directly from a dedicated private mentor.<span className="orn flex">✦</span>
             </p>
           </AnimatedSection>
 
           {/* Vertical Scrolling Stories Showcase */}
-          <div className="stories-vertical-container relative max-w-6xl mx-auto h-[560px] sm:h-[620px] overflow-hidden rounded-3xl border border-[#B99A63]/30 bg-white/40 shadow-sm backdrop-blur-xs">
+          <div className="stories-vertical-container relative max-w-6xl mx-auto h-[560px] sm:h-[620px] overflow-hidden rounded-[1.8rem] border border-[#eadfce] bg-white/50 shadow-[0_22px_50px_-38px_rgba(42,15,28,0.28)] backdrop-blur-xs">
             {/* Top & Bottom Ambient Fade Gradients */}
             <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-[#FAF7F2] via-[#FAF7F2]/80 to-transparent z-20 pointer-events-none" />
             <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/90 to-transparent z-20 pointer-events-none" />
@@ -350,7 +352,7 @@ export default function Home() {
                   {col1Loop.map((t, idx) => (
                     <div
                       key={`c1-${t.id}-${idx}`}
-                      className="bg-white p-7 sm:p-8 rounded-3xl border border-[#B99A63]/30 hover:border-[#B99A63] shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-left relative overflow-hidden"
+                      className="card-editorial p-7 sm:p-8 flex flex-col justify-between text-left relative overflow-hidden"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
@@ -402,7 +404,7 @@ export default function Home() {
                   {col2Loop.map((t, idx) => (
                     <div
                       key={`c2-${t.id}-${idx}`}
-                      className="bg-white p-7 sm:p-8 rounded-3xl border border-[#B99A63]/30 hover:border-[#B99A63] shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-left relative overflow-hidden"
+                      className="card-editorial p-7 sm:p-8 flex flex-col justify-between text-left relative overflow-hidden"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-3">
@@ -455,7 +457,7 @@ export default function Home() {
                 {mobileStoriesLoop.map((t, idx) => (
                   <div
                     key={`m-${t.id}-${idx}`}
-                    className="bg-white p-6 rounded-3xl border border-[#B99A63]/30 shadow-md flex flex-col justify-between text-left relative overflow-hidden"
+                    className="card-editorial p-6 flex flex-col justify-between text-left relative overflow-hidden"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
@@ -514,7 +516,7 @@ export default function Home() {
           9. BOOK A TRIAL SESSION (PRIMARY CONVERSION SECTION)
       ───────────────────────────────────────────────────────────── */}
       <StageSpotlightOverlay>
-        <section id="book-trial" className="py-16 sm:py-24 lg:py-28 px-4 sm:px-8 border-b border-[#A9A49D]/20 bg-[#151515] text-[#F5F0E8] relative overflow-hidden">
+        <section id="book-trial" className="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 border-b border-[#c9ab6c]/20 bg-[#110b0f] text-[#f3ede4] relative overflow-hidden">
         {/* Sacred Temple Yantra Mandala Background */}
         <SacredMandalaScroll className="absolute -right-24 -top-24 opacity-[0.06] -z-10" size={540} />
 
@@ -523,12 +525,13 @@ export default function Home() {
 
         <div className="max-w-4xl mx-auto space-y-6 sm:space-y-10 relative z-10">
           <AnimatedSection animation="fade-up" className="text-center space-y-3">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F0E8] font-serif-luxury">
-              Admissions Consultation &amp; <span className="italic text-[#D4AF37]">Audition</span>
+            <div className="eyebrow-gold mb-2">Admissions &amp; Private Consultation</div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#f3ede4] font-serif-luxury">
+              Admissions Consultation &amp; <span className="italic gt">Audition</span>
             </h2>
 
-            <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
-              Meet Dr. Malavika M. Sunil for a private 45-minute video consultation and movement/vocal assessment. Share your goals, ask questions, and discover your personalized learning pathway.
+            <p className="text-sm sm:text-base text-[#f3ede4]/80 max-w-xl mx-auto font-light">
+              Meet Dr. Malavika M. Sunil for a private 45-minute video consultation and movement/vocal assessment. Share your goals, ask questions, and discover your personalized learning pathway.<span className="orn flex">✦</span>
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-[11px] font-semibold tracking-wider uppercase text-[#B99A63]">
@@ -542,7 +545,7 @@ export default function Home() {
           </AnimatedSection>
 
           {/* Form Card */}
-          <div className="museum-frame-dark bg-[#1f1f1f]/95 rounded-3xl p-6 sm:p-10 border border-[#B99A63]/35 shadow-2xl text-left relative overflow-hidden">
+          <div className="dkcard rounded-[1.8rem] p-6 sm:p-10 shadow-2xl text-left relative overflow-hidden">
             {submittedSuccess ? (
               <div className="text-center py-8 space-y-4">
                 <div className="w-16 h-16 rounded-full bg-[#B99A63]/20 text-[#B99A63] flex items-center justify-center mx-auto">
@@ -585,7 +588,7 @@ export default function Home() {
                       value={formData.name}
                       onChange={handleFormChange}
                       placeholder="e.g. Ananya Nair"
-                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-[#A9A49D]/30 text-white text-sm focus:outline-none focus:border-[#B99A63]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
                     />
                   </div>
 
@@ -601,7 +604,7 @@ export default function Home() {
                       value={formData.email}
                       onChange={handleFormChange}
                       placeholder="e.g. ananya@example.com"
-                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-[#A9A49D]/30 text-white text-sm focus:outline-none focus:border-[#B99A63]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
                     />
                   </div>
                 </div>
@@ -619,7 +622,7 @@ export default function Home() {
                       value={formData.phone}
                       onChange={handleFormChange}
                       placeholder="+1 (555) 000-0000"
-                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-[#A9A49D]/30 text-white text-sm focus:outline-none focus:border-[#B99A63]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
                     />
                   </div>
 
@@ -632,7 +635,7 @@ export default function Home() {
                       name="discipline"
                       value={formData.discipline}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-[#A9A49D]/30 text-white text-sm focus:outline-none focus:border-[#B99A63]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
                     >
                       <optgroup label="Courses We Offer (5)">
                         <option value="Online Bharatanatyam Diploma Course">Online Bharatanatyam Diploma Course</option>
@@ -663,7 +666,7 @@ export default function Home() {
                       name="level"
                       value={formData.level}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-[#A9A49D]/30 text-white text-sm focus:outline-none focus:border-[#B99A63]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
                     >
                       <option value="Complete Beginner (No prior experience)">Complete Beginner (Starting from zero)</option>
                       <option value="Some Prior Lessons (Basic Adavus / Sarali Varisais)">Some Prior Lessons (Basic foundation)</option>
@@ -681,7 +684,7 @@ export default function Home() {
                       name="preferredTime"
                       value={formData.preferredTime}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-[#A9A49D]/30 text-white text-sm focus:outline-none focus:border-[#B99A63]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
                     >
                       <option value="Weekday Morning">Weekday Morning</option>
                       <option value="Weekday Afternoon">Weekday Afternoon</option>
@@ -711,7 +714,7 @@ export default function Home() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="silk-zari-btn w-full sm:flex-1 py-4 rounded-full bg-[#B99A63] hover:bg-[#cca86d] text-[#151515] font-bold text-sm sm:text-base shadow-xl shadow-[#B99A63]/30 transition-all cursor-pointer flex items-center justify-center gap-2 tap-bounce disabled:opacity-50"
+                    className="btn-calm-gold w-full sm:flex-1 py-4 rounded-full text-sm sm:text-base shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2 tap-bounce disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <span>Sending Request...</span>
@@ -733,14 +736,14 @@ export default function Home() {
       {/* ─────────────────────────────────────────────────────────────
           10. FAQS & REASSURANCE
       ───────────────────────────────────────────────────────────── */}
-      <section id="faqs" className="py-16 sm:py-24 lg:py-28 px-4 sm:px-8 border-b border-[#A9A49D]/20 bg-[#FAF7F2]">
+      <section id="faqs" className="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 border-b border-[#eadfce] bg-[#FAF7F2]">
         <div className="max-w-4xl mx-auto space-y-12">
           <AnimatedSection animation="fade-up" className="text-center space-y-3">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151515] font-serif-luxury">
-              Frequently Asked <span className="italic text-[#B99A63]">Questions</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#161214] font-serif-luxury">
+              <span className="eyebrow block mb-2">Questions &amp; Clarity</span>Frequently Asked <span className="italic gt-light">Questions</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
-              Clear answers about online setup, flexible timezones, adult beginner pacing, and cancellations.
+            <p className="text-sm sm:text-base text-[#5b6478]">
+              Clear answers about online setup, flexible timezones, adult beginner pacing, and cancellations.<span className="orn flex">✦</span>
             </p>
           </AnimatedSection>
 
@@ -752,13 +755,13 @@ export default function Home() {
                 <AnimatedSection
                   key={idx}
                   delay={Math.min(idx * 25, 300)}
-                  className="rounded-2xl bg-white border border-[#B99A63]/25 hover:border-[#B99A63]/50 overflow-hidden shadow-xs hover:shadow-md transition-all"
+                  className="card-editorial overflow-hidden"
                 >
                   <button
                     onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
                     className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
                   >
-                    <span className="flex items-center gap-3.5 text-base sm:text-lg font-bold text-[#151515] font-serif-luxury">
+                    <span className="flex items-center gap-3.5 text-base sm:text-lg font-medium text-[#161214] font-serif-luxury">
                       <span className="text-[#B99A63] font-mono text-sm sm:text-base font-semibold shrink-0">
                         {faqNum}
                       </span>
@@ -804,7 +807,7 @@ export default function Home() {
 
           {/* Ending note card in quotes */}
           <AnimatedSection animation="fade-up" className="pt-2">
-            <div className="rounded-2xl bg-gradient-to-r from-[#FAF5EC] via-white to-[#FAF5EC] border border-[#B99A63]/30 p-6 sm:p-8 text-center shadow-xs">
+            <div className="card-editorial bg-gradient-to-r from-[#FAF7F2] via-white to-[#FAF7F2] p-6 sm:p-8 text-center">
               <p className="text-sm sm:text-base italic font-serif-luxury text-[#151515] leading-relaxed max-w-2xl mx-auto">
                 &ldquo;Still have questions? Contact DancingRagas through our website or official social media page for enquiries about registrations, fees and batch availability.&rdquo;
               </p>
@@ -815,9 +818,9 @@ export default function Home() {
                     const el = document.getElementById("book-trial");
                     if (el) el.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="silk-zari-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#151515] hover:bg-[#B99A63] text-[#F5F0E8] hover:text-[#151515] text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer tap-bounce"
+                  className="btn-calm-gold inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm transition-all shadow-xs cursor-pointer tap-bounce"
                 >
-                  <Send className="w-4 h-4 text-[#D4AF37]" />
+                  <Send className="w-4 h-4 text-[#161214]" />
                   <span>Send Admissions Enquiry</span>
                 </button>
                 <a

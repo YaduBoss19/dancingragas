@@ -109,17 +109,19 @@ export default function AcademyNewsAndEvents({ onBookSlot }) {
   };
 
   return (
-    <section id="academy-events" className="py-16 sm:py-24 lg:py-28 px-4 sm:px-8 bg-[#FAF7F2] border-b border-[#A9A49D]/20 relative overflow-hidden">
+    <section id="academy-events" className="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 bg-[#FAF7F2] border-b border-[#eadfce] relative overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-6 sm:space-y-10 lg:space-y-12 relative z-10">
         {/* Section Header */}
         <AnimatedSection animation="fade-up" className="text-center max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#151515] font-serif-luxury">
-            Academy <span className="italic text-[#B99A63]">Announcements</span>
+          <div className="eyebrow">Upcoming Intensives &amp; Dates</div>
+          <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-[#161214] font-serif-luxury">
+            Academy <span className="italic gt-light">Announcements</span>
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#5b6478] leading-relaxed max-w-2xl mx-auto">
             Explore our curated masterclasses, doctor-led kinesiology clinics, and upcoming studio cohort admissions.
           </p>
+          <div className="orn">✦</div>
         </AnimatedSection>
 
         {/* Category Filter Tabs (Inspired by SH College Gutena-Tabs) */}
@@ -145,13 +147,13 @@ export default function AcademyNewsAndEvents({ onBookSlot }) {
             <AnimatedSection
               key={evt.id}
               animation="fade-up"
-              className="bg-white rounded-3xl p-6 sm:p-7 border border-[#A9A49D]/25 shadow-md hover:shadow-2xl hover:border-[#B99A63]/60 transition-all duration-300 flex flex-col justify-between group text-left"
+              className="card-editorial p-6 sm:p-7 flex flex-col justify-between group text-left"
             >
               <div className="space-y-4">
                 {/* Top Row: Date Badge + Category Tag */}
                 <div className="flex items-start justify-between gap-4">
                   {/* Big Institutional Date Block (SH College Style) */}
-                  <div className="shrink-0 w-16 h-18 sm:w-18 sm:h-20 rounded-2xl bg-[#151515] text-[#F5F0E8] border border-[#B99A63]/50 flex flex-col items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                  <div className="shrink-0 w-16 h-18 sm:w-18 sm:h-20 rounded-2xl bg-gradient-to-br from-[#2a0f1c] to-[#141214] text-[#f3ede4] border border-[#c9ab6c]/45 flex flex-col items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                     <span className="text-xl sm:text-2xl font-black font-serif-luxury text-[#D4AF37] leading-none">
                       {evt.date}
                     </span>

@@ -1195,20 +1195,22 @@ export default function CinematicReelsShowcase({
   return (
     <section
       id="gallery-section"
-      className="py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 bg-[#121111] text-[#F5F0E8] border-b border-[#A9A49D]/20 relative overflow-hidden select-none"
+      className="py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-[#110b0f] text-[#f3ede4] border-b border-[#c9ab6c]/20 relative overflow-hidden select-none"
     >
       {/* Sophisticated Ambient Glows */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#3B0B14]/30 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#5c1a34]/25 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] bg-[#B99A63]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10 space-y-12 sm:space-y-16">
         {/* ═══════════════════════════════════════════════════════════════
             1. SECTION HEADING
         ═══════════════════════════════════════════════════════════════ */}
-        <AnimatedSection animation="fade-up" className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F5F0E8] font-serif-luxury">
-            Performance &amp; <span className="italic text-[#D4AF37]">Gallery</span>
+        <AnimatedSection animation="fade-up" className="text-center max-w-3xl mx-auto space-y-3">
+          <div className="eyebrow-gold">Stage Theater &amp; Visual Recitals</div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#f3ede4] font-serif-luxury">
+            Performance &amp; <span className="italic gt">Gallery</span>
           </h2>
+          <div className="orn">✦</div>
         </AnimatedSection>
 
         {/* ═══════════════════════════════════════════════════════════════
@@ -1277,10 +1279,10 @@ export default function CinematicReelsShowcase({
             )}
 
             {/* ── 2. CENTER CARD: MAIN BIG FEATURED PLAYER (Full Width on Mobile, 6 cols on PC) ── */}
-            <div className="w-full col-span-12 md:col-span-6 group relative rounded-2xl sm:rounded-3xl overflow-hidden museum-frame p-1 sm:p-2.5 bg-[#151515]/75 backdrop-blur-md border-2 border-[#B99A63] shadow-2xl transition-all flex flex-col justify-between ring-2 sm:ring-4 ring-[#B99A63]/25">
+            <div className="w-full col-span-12 md:col-span-6 group relative arch p-1.5 sm:p-2.5 bg-[#2a1030]/90 backdrop-blur-md transition-all flex flex-col justify-between">
               <div
                 key={selectedVideo.id}
-                className="museum-frame-inner relative aspect-video w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#181616]/75 backdrop-blur-sm border border-[#B99A63]/50 shadow-inner transition-all duration-500 ease-out animate-in fade-in zoom-in-[0.98]"
+                className="relative aspect-video w-full rounded-[14px] overflow-hidden bg-[#141214] border border-[#c9ab6c]/40 shadow-inner transition-all duration-500 ease-out animate-in fade-in zoom-in-[0.98]"
               >
                 {videoError ? (
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 text-center bg-[#181616]/95 z-20 space-y-2.5 sm:space-y-3">

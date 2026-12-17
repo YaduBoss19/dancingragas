@@ -99,11 +99,11 @@ export default function HeroSlideshow({ onPhotoClick }) {
       onTouchEnd={handleTouchEnd}
       className="relative mx-auto w-full max-w-[200px] xs:max-w-[230px] sm:max-w-[270px] md:max-w-[290px] lg:max-w-[310px] xl:max-w-[330px] select-none"
     >
-      {/* Museum Frame Container — Sized exactly to the 2:3 (682x1024) photo aspect ratio */}
-      <div className="museum-frame group shadow-2xl relative">
+      {/* Museum Arch Stage Frame — Reference Double-Bordered Plum & Antique Gold */}
+      <div className="arch group relative">
         <div
           onClick={handleSlideClick}
-          className="museum-frame-inner w-full aspect-[2/3] bg-[#0f0e0d] relative overflow-hidden rounded-2xl cursor-pointer"
+          className="w-full aspect-[2/3] bg-[#141214] relative overflow-hidden rounded-[14px] border border-[#c9ab6c]/35 cursor-pointer"
         >
           {/* Ambient blurred glow background so sides look luxurious & intentional */}
           {HERO_SLIDES.map((slide, idx) => {
@@ -150,7 +150,7 @@ export default function HeroSlideshow({ onPhotoClick }) {
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`transition-all rounded-full cursor-pointer ${
                   idx === activeIdx
-                    ? "w-4 h-1.5 bg-[#B99A63]"
+                    ? "w-4 h-1.5 bg-[#C9AB6C]"
                     : "w-1.5 h-1.5 bg-white/40 hover:bg-white/80"
                 }`}
               />

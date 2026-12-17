@@ -174,7 +174,7 @@ export default function CuratorMasterProfile() {
   return (
     <section
       id="about-artist"
-      className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-b border-[#A9A49D]/20 bg-[#FAF7F2] relative overflow-hidden"
+      className="py-20 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#eadfce] bg-[#FAF7F2] relative overflow-hidden"
     >
       {/* Anchor aliases for Navbar compatibility */}
       <span id="meet-instructor" className="absolute -top-24" />
@@ -190,14 +190,16 @@ export default function CuratorMasterProfile() {
       <div className="max-w-7xl mx-auto relative z-10 space-y-8 sm:space-y-12">
         {/* Section Header */}
         <AnimatedSection animation="fade-up" className="text-center max-w-3xl mx-auto space-y-3">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#151515] font-serif-luxury">
-            About <EditableText section="about" field="title" defaultValue="Dr. Malavika M. Sunil" className="italic text-[#B99A63]" />
+          <div className="eyebrow">Founder &amp; Principal Guru</div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#161214] font-serif-luxury">
+            About <EditableText section="about" field="title" defaultValue="Dr. Malavika M. Sunil" className="italic gt-light" />
           </h2>
 
-          <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-xs sm:text-sm md:text-base text-[#5b6478] leading-relaxed max-w-2xl mx-auto">
             Rooted in sacred tradition, guided by anatomical science. Meet <strong>Dr. Malavika M. Sunil</strong> — Bharatanatyam artist, Carnatic vocalist,
             CCRT National Scholar, and medical physician blending 21+ years of lineage with clinical biomechanics.
           </p>
+          <div className="orn">✦</div>
         </AnimatedSection>
 
         {/* ── UNIFIED MASTER-PROFILE GRID: Portrait + Bio + Milestones ── */}

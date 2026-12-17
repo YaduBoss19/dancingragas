@@ -284,8 +284,8 @@ function CourseAccordionItem({
     <div
       className={`rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden ${
         isOpen
-          ? "bg-white border-[#B99A63] shadow-lg ring-2 ring-[#B99A63]/20"
-          : "bg-white/95 hover:bg-white border-[#A9A49D]/25 hover:border-[#B99A63]/60 shadow-xs hover:shadow-md"
+          ? "bg-white border-[#b99a5e] shadow-[0_24px_56px_-34px_rgba(42,15,28,0.45)] ring-1 ring-[#c9ab6c]/25"
+          : "bg-white/95 hover:bg-white border-[#eadfce] hover:border-[#c9ab6c]/55 shadow-[0_18px_42px_-36px_rgba(42,15,28,0.3)] hover:shadow-[0_22px_50px_-34px_rgba(42,15,28,0.42)]"
       }`}
     >
       {/* ── HEADER STRIP: Short, Compact & Instant to Read ── */}
@@ -500,7 +500,7 @@ export default function InteractiveServiceCards({ onSelectServiceForBooking }) {
   };
 
   return (
-    <StageSpotlightOverlay className="py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-b border-[#A9A49D]/20">
+    <StageSpotlightOverlay className="py-20 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#eadfce] bg-[#FAF7F2]">
       <div
         id="services-section"
         className="max-w-7xl mx-auto space-y-6 sm:space-y-8 relative z-20"
@@ -510,21 +510,23 @@ export default function InteractiveServiceCards({ onSelectServiceForBooking }) {
           animation="fade-up"
           className="text-center max-w-3xl mx-auto space-y-3.5"
         >
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#151515] font-serif-luxury">
-            Courses &amp; <span className="italic text-[#B99A63]">Services</span>
+          <div className="eyebrow">Repertoire &amp; Mentorship</div>
+          <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-[#161214] font-serif-luxury">
+            Courses &amp; <span className="italic gt-light">Services</span>
           </h2>
 
-          <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-xs sm:text-sm md:text-base text-[#5b6478] leading-relaxed max-w-2xl mx-auto">
             At DancingRagas by Dr. Malavika M. Sunil, we offer structured classical
             dance, music, and fitness courses, alongside professional choreography
             and customised dance experiences for special occasions, institutions,
             competitions, and corporate events.
           </p>
+          <div className="orn">✦</div>
         </AnimatedSection>
 
         {/* ── MOBILE / TABLET 2-TAB SWITCHER (Visible on < lg screens) ── */}
         <div className="block lg:hidden">
-          <div className="flex items-center justify-center p-1.5 rounded-2xl bg-white border border-[#A9A49D]/30 shadow-xs max-w-md mx-auto mb-4">
+          <div className="flex items-center justify-center p-1.5 rounded-2xl bg-white border border-[#eadfce] shadow-xs max-w-md mx-auto mb-4">
             <button
               type="button"
               onClick={() => {
@@ -533,8 +535,8 @@ export default function InteractiveServiceCards({ onSelectServiceForBooking }) {
               }}
               className={`flex-1 py-2 sm:py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer tap-bounce flex items-center justify-center gap-1.5 ${
                 mobileTab === "courses"
-                  ? "bg-[#151515] text-[#D4AF37] shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#2a0f1c] text-[#dcc489] shadow-sm border border-[#c9ab6c]/40"
+                  : "text-[#5b6478] hover:text-[#161214]"
               }`}
             >
               <Award className="w-3.5 h-3.5" />
@@ -549,8 +551,8 @@ export default function InteractiveServiceCards({ onSelectServiceForBooking }) {
               }}
               className={`flex-1 py-2 sm:py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer tap-bounce flex items-center justify-center gap-1.5 ${
                 mobileTab === "services"
-                  ? "bg-[#151515] text-[#D4AF37] shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#2a0f1c] text-[#dcc489] shadow-sm border border-[#c9ab6c]/40"
+                  : "text-[#5b6478] hover:text-[#161214]"
               }`}
             >
               <Award className="w-3.5 h-3.5 text-[#B99A63]" />
@@ -601,23 +603,23 @@ export default function InteractiveServiceCards({ onSelectServiceForBooking }) {
         {/* ── DESKTOP DUAL-SANCTUM SPLIT (Visible on lg+ screens: 16:9 Fit) ── */}
         <div className="hidden lg:grid lg:grid-cols-2 gap-8 items-start">
           {/* ── LEFT SANCTUM: COURSES WE OFFER (5) ── */}
-          <div className="space-y-4 p-5 rounded-3xl bg-amber-50/20 border border-[#B99A63]/30 shadow-xs">
+          <div className="space-y-4 p-5 sm:p-6 rounded-[1.6rem] bg-white/80 border border-[#eadfce] shadow-[0_22px_50px_-38px_rgba(42,15,28,0.3)]">
             {/* Column Header */}
-            <div className="flex items-center justify-between border-b border-[#B99A63]/25 pb-3.5">
+            <div className="flex items-center justify-between border-b border-[#eadfce] pb-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#3B0B14] text-[#D4AF37] flex items-center justify-center border border-[#B99A63]/50 shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-[#2a0f1c] text-[#dcc489] flex items-center justify-center border border-[#c9ab6c]/45 shadow-xs">
                   <Award className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#151515] font-serif-luxury leading-tight">
+                  <h3 className="text-lg font-medium text-[#161214] font-serif-luxury leading-tight">
                     Courses We Offer
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#5b6478]">
                     Structured Classical &amp; Wellness Syllabi with Examinations
                   </p>
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#3B0B14] text-[#D4AF37] text-xs font-bold border border-[#B99A63]/50 shadow-xs">
+              <span className="px-3 py-1 rounded-full bg-[#2a0f1c] text-[#dcc489] text-xs font-medium border border-[#c9ab6c]/45 shadow-xs">
                 5 Programs
               </span>
             </div>
@@ -650,23 +652,23 @@ export default function InteractiveServiceCards({ onSelectServiceForBooking }) {
           </div>
 
           {/* ── RIGHT SANCTUM: OTHER SERVICES WE OFFER (6) ── */}
-          <div className="space-y-4 p-5 rounded-3xl bg-slate-50/70 border border-slate-200/90 shadow-xs">
+          <div className="space-y-4 p-5 sm:p-6 rounded-[1.6rem] bg-white/80 border border-[#eadfce] shadow-[0_22px_50px_-38px_rgba(42,15,28,0.3)]">
             {/* Column Header */}
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3.5">
+            <div className="flex items-center justify-between border-b border-[#eadfce] pb-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#151515] text-[#D4AF37] flex items-center justify-center border border-[#B99A63]/50 shadow-xs">
-                  <Sparkles className="w-4 h-4 text-[#B99A63]" />
+                <div className="w-9 h-9 rounded-xl bg-[#161214] text-[#dcc489] flex items-center justify-center border border-[#c9ab6c]/45 shadow-xs">
+                  <Sparkles className="w-4 h-4 text-[#c9ab6c]" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#151515] font-serif-luxury leading-tight">
+                  <h3 className="text-lg font-medium text-[#161214] font-serif-luxury leading-tight">
                     Other Services We Offer
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#5b6478]">
                     Bespoke Choreography, Workshops &amp; Stage Performances
                   </p>
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#151515] text-[#D4AF37] text-xs font-bold border border-white/10 shadow-xs">
+              <span className="px-3 py-1 rounded-full bg-[#161214] text-[#dcc489] text-xs font-medium border border-[#c9ab6c]/35 shadow-xs">
                 6 Services
               </span>
             </div>

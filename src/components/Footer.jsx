@@ -45,19 +45,19 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact-section" className="bg-[#141414] text-[#F5F0E8] pt-12 pb-24 sm:pb-28 lg:pb-12 border-t border-[#DFAC88]/20 relative overflow-hidden font-sans">
-      {/* Subtle warm ambient glow */}
-      <div className="absolute top-0 left-1/3 w-96 h-96 bg-[#C9956A]/5 rounded-full blur-3xl pointer-events-none" />
+    <footer id="contact-section" className="bg-[#110b0f] text-[#f3ede4] pt-14 pb-24 sm:pb-28 lg:pb-12 border-t border-[#c9ab6c]/25 relative overflow-hidden font-sans">
+      {/* Subtle warm plum ambient glow */}
+      <div className="absolute top-0 left-1/3 w-96 h-96 bg-[#5c1a34]/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 space-y-12">
         {/* Sleek Top Banner: Consultation CTA */}
-        <div className="rounded-3xl bg-gradient-to-r from-[#1E0D1B] via-[#2A1226] to-[#1E0D1B] border border-[#DFAC88]/30 p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="dkcard p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-left space-y-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#DFAC88]/15 text-[#DFAC88] border border-[#DFAC88]/30 text-[10px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#c9ab6c]/15 text-[#dcc489] border border-[#c9ab6c]/30 text-[10px] font-medium uppercase tracking-[0.2em]">
               <Award className="w-3 h-3" />
               <span>Classical Arts Mentorship</span>
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold font-serif-luxury text-white">
+            <h3 className="text-xl sm:text-2xl font-medium font-serif-luxury text-[#f3ede4]">
               Ready to begin your classical journey?
             </h3>
             <p className="text-stone-300 text-xs sm:text-sm max-w-xl">
@@ -73,7 +73,7 @@ export default function Footer() {
                 if (el) el.scrollIntoView({ behavior: "smooth" });
                 else navigateTo("trial");
               }}
-              className="silk-zari-btn px-6 py-3 rounded-full bg-gradient-to-r from-[#DFAC88] to-[#C9956A] text-[#151515] font-bold text-xs shadow-lg hover:brightness-105 transition-all flex items-center gap-1.5 cursor-pointer tap-bounce"
+              className="btn-calm-gold px-6 py-3 rounded-full text-xs shadow-lg transition-all flex items-center gap-1.5 cursor-pointer tap-bounce"
             >
               <span>Book Free Trial</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -90,7 +90,7 @@ export default function Footer() {
         </div>
 
         {/* Clean, Non-Repetitive 4-Column Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-8 border-b border-white/10 text-left">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-8 border-b border-[#c9ab6c]/20 text-left">
           {/* Column 1: Academy & Dr. Malavika */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">

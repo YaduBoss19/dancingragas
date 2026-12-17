@@ -86,8 +86,8 @@ export default function Navbar() {
       <nav
         className={`w-full transition-all duration-300 ${
           scrolled
-            ? "bg-[#FBF7F5]/98 text-[#260A22] backdrop-blur-md shadow-xs py-2.5 sm:py-3 border-b border-[#C9956A]/30"
-            : "bg-[#FBF7F5]/95 text-[#260A22] backdrop-blur-md py-3 sm:py-4 border-b border-[#A5929B]/15"
+            ? "bg-[#FAF7F2]/94 text-[#161214] backdrop-blur-md shadow-[0_12px_36px_-28px_rgba(42,15,28,0.35)] py-2.5 sm:py-3 border-b border-[#eadfce]"
+            : "bg-[#FAF7F2]/88 text-[#161214] backdrop-blur-md py-3 sm:py-4 border-b border-[#eadfce]/80"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 flex items-center justify-between gap-4">
@@ -112,7 +112,7 @@ export default function Navbar() {
                   section="brand"
                   field="name"
                   defaultValue="Dr. Malavika M Sunil"
-                  className="font-bold text-sm sm:text-base md:text-lg lg:text-xl tracking-tight font-serif-luxury text-[#260A22] leading-tight block whitespace-nowrap"
+                  className="font-semibold text-sm sm:text-base md:text-lg lg:text-xl tracking-tight font-serif-luxury text-[#161214] leading-tight block whitespace-nowrap"
                 />
               </div>
               <EditableText
@@ -120,7 +120,7 @@ export default function Navbar() {
                 section="brand"
                 field="brandTitle"
                 defaultValue="Classical Dance &amp; Music"
-                className="text-[8px] sm:text-[9.5px] md:text-[10.5px] font-bold tracking-[0.2em] text-[#C9956A] uppercase mt-0.5 leading-none whitespace-nowrap block"
+                className="text-[8px] sm:text-[9.5px] md:text-[10px] font-medium tracking-[0.26em] text-[#8A6A2C] uppercase mt-0.5 leading-none whitespace-nowrap block"
               />
             </div>
           </button>
@@ -133,15 +133,15 @@ export default function Navbar() {
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link)}
-                  className={`relative px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
+                  className={`relative px-4 py-2 rounded-full text-[11px] font-medium tracking-[0.14em] uppercase transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "text-[#260A22] font-bold bg-[#C9956A]/15"
-                      : "text-stone-700 hover:text-[#260A22] hover:bg-[#C9956A]/10"
+                      ? "text-[#161214] bg-[#c9ab6c]/15"
+                      : "text-[#5b6478] hover:text-[#161214] hover:bg-[#c9ab6c]/10"
                   }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (
-                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#C9956A] rounded-full" />
+                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#b99a5e] rounded-full" />
                   )}
                 </button>
               );
@@ -192,9 +192,9 @@ export default function Navbar() {
                   playGhungrooChime();
                   setIsAuthModalOpen(true);
                 }}
-                className="group px-5 py-2.5 rounded-full border border-[#C9956A]/60 bg-[#260A22] hover:bg-[#3D1035] text-[#E8B896] hover:text-white text-xs font-bold tracking-wider uppercase transition-all duration-300 shadow-md shadow-[#260A22]/20 flex items-center gap-2 cursor-pointer tap-bounce"
+                className="group px-5 py-2.5 rounded-full border border-[#c9ab6c]/60 bg-[#161214] hover:bg-[#2a0f1c] text-[#f3ede4] hover:text-[#dcc489] text-[11px] font-medium tracking-[0.14em] uppercase transition-all duration-300 shadow-sm flex items-center gap-2 cursor-pointer tap-bounce"
               >
-                <User className="w-3.5 h-3.5 text-[#E8B896] group-hover:scale-110 transition-transform" />
+                <User className="w-3.5 h-3.5 text-[#c9ab6c] group-hover:scale-110 transition-transform" />
                 <span>Log In</span>
               </button>
             )}
@@ -268,7 +268,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
             />
 
-            <div className="relative z-40 lg:hidden border-t border-[#A9A49D]/20 bg-[#F5F0E8] px-5 py-6 shadow-2xl animate-in slide-in-from-top-4 duration-300 max-h-[calc(100vh-70px)] overflow-y-auto">
+            <div className="relative z-40 lg:hidden border-t border-[#eadfce] bg-[#FAF7F2] px-5 py-6 shadow-2xl animate-in slide-in-from-top-4 duration-300 max-h-[calc(100vh-70px)] overflow-y-auto">
               <div className="flex flex-col gap-1.5 text-left">
                 {navLinks.map((link) => {
                   const isActive = currentPage === link.id;
