@@ -1062,6 +1062,8 @@ export default function CinematicReelsShowcase({
 
   const featuredPlayerRef = useRef(null);
   const videoElementRef = useRef(null);
+  const railContainerRef = useRef(null);
+  const railCardRefs = useRef({});
 
   // Filter video collection
   const filteredVideos =
@@ -1093,6 +1095,26 @@ export default function CinematicReelsShowcase({
     }, 4800);
     return () => clearInterval(timer);
   }, [isPlaying, isHovered, filteredVideos]);
+
+  // Synchronize horizontal snap thumbnail rail (.rail) without hijacking vertical page scroll
+  useEffect(() => {
+    const railEl = railContainerRef.current;
+    const cardEl = railCardRefs.current?.[selectedVideo?.id];
+    if (!railEl || !cardEl) return;
+    const targetLeft = cardEl.offsetLeft - railEl.clientWidth / 2 + cardEl.clientWidth / 2;
+    railEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+  }, [selectedVideo?.id]);
+
+  // Keyboard Left / Right arrow navigation for Theater stage
+  const handleTheaterKeyDown = (e) => {
+    if (e.key === "ArrowLeft" && prevVideo) {
+      e.preventDefault();
+      handleSelectVideo(prevVideo);
+    } else if (e.key === "ArrowRight" && nextVideo) {
+      e.preventDefault();
+      handleSelectVideo(nextVideo);
+    }
+  };
 
   // Switch active video in player
   const handleSelectVideo = (video) => {
@@ -1218,12 +1240,14 @@ export default function CinematicReelsShowcase({
         ═══════════════════════════════════════════════════════════════ */}
         <div
           ref={featuredPlayerRef}
+          tabIndex={0}
+          onKeyDown={handleTheaterKeyDown}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="relative max-w-7xl mx-auto space-y-4 sm:space-y-6 select-none"
+          className="theater relative max-w-7xl mx-auto space-y-4 sm:space-y-6 select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-[#c9ab6c]/50 rounded-3xl"
         >
           {/* ── 3-CARD STAGE: PC SHOWS 3-PANEL THEATRE (3 cols - 6 cols - 3 cols) | MOBILE SHOWS 1 BIG DISPLAY WITH SWIPE ── */}
           <div className="w-full md:grid md:grid-cols-12 md:gap-4 lg:gap-6 items-center">
@@ -1279,10 +1303,10 @@ export default function CinematicReelsShowcase({
             )}
 
             {/* ── 2. CENTER CARD: MAIN BIG FEATURED PLAYER (Full Width on Mobile, 6 cols on PC) ── */}
-            <div className="w-full col-span-12 md:col-span-6 group relative arch p-1.5 sm:p-2.5 bg-[#2a1030]/90 backdrop-blur-md transition-all flex flex-col justify-between">
+            <div className="tmain w-full col-span-12 md:col-span-6 group relative arch p-1.5 sm:p-2.5 bg-[#2a1030]/90 backdrop-blur-md transition-all flex flex-col justify-between">
               <div
                 key={selectedVideo.id}
-                className="relative aspect-video w-full rounded-[14px] overflow-hidden bg-[#141214] border border-[#c9ab6c]/40 shadow-inner transition-all duration-500 ease-out animate-in fade-in zoom-in-[0.98]"
+                className="theater-swap relative aspect-video w-full rounded-[14px] overflow-hidden bg-[#141214] border border-[#c9ab6c]/40 shadow-inner transition-all duration-500 ease-out"
               >
                 {videoError ? (
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 text-center bg-[#181616]/95 z-20 space-y-2.5 sm:space-y-3">
@@ -1400,8 +1424,8 @@ export default function CinematicReelsShowcase({
                           <span className="absolute -inset-2 rounded-full bg-[#B99A63]/30 animate-ping opacity-60 pointer-events-none" />
                           <span className="absolute -inset-3.5 rounded-full bg-gradient-to-r from-[#B99A63]/25 via-[#D4AF37]/35 to-[#B99A63]/25 blur-md animate-pulse pointer-events-none" />
 
-                          <div className="relative w-12 h-12 xs:w-14 xs:h-14 sm:w-18 sm:h-18 rounded-full bg-[#B99A63] group-hover:bg-[#cca86d] text-[#151515] flex items-center justify-center shadow-[0_0_30px_rgba(185,154,99,0.5)] transition-all duration-300 group-hover:scale-110 border-2 border-white/50 ring-2 sm:ring-4 ring-[#B99A63]/40">
-                            <Play className="w-5 h-5 xs:w-6 xs:h-6 sm:w-7 sm:h-7 fill-[#151515] translate-x-0.5" />
+                          <div className="tplay relative">
+                            <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-[#161214] text-[#161214] translate-x-0.5" />
                           </div>
                         </div>
                         <span className="px-2.5 xs:px-3 sm:px-3.5 py-0.5 rounded-full bg-[#151515]/90 text-[#F5F0E8] text-[9px] xs:text-[10px] sm:text-[11px] font-bold tracking-wider border border-[#B99A63]/50 backdrop-blur-md shadow-lg">
@@ -1566,6 +1590,63 @@ export default function CinematicReelsShowcase({
                   Book Trial
                 </button>
               )}
+            </div>
+          </div>
+
+          {/* ── SYNCHRONIZED SNAP THUMBNAIL RAIL (.rail / .rcard) — inspired by (7).html ── */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between px-1 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#c9ab6c]/80">
+              <span>Theater Chapter Rail ({safeIdx + 1} / {filteredVideos.length})</span>
+              <span className="hidden sm:inline text-[#f3ede4]/55 normal-case tracking-normal">
+                Click any recital card or press ← / → to switch stage
+              </span>
+            </div>
+            <div
+              ref={railContainerRef}
+              className="rail flex items-center gap-3 overflow-x-auto no-scrollbar pb-2 px-0.5"
+            >
+              {filteredVideos.map((vid) => {
+                const isActive = vid.id === selectedVideo.id;
+                return (
+                  <button
+                    key={`rail-${vid.id}`}
+                    ref={(el) => {
+                      railCardRefs.current[vid.id] = el;
+                    }}
+                    type="button"
+                    onClick={() => handleSelectVideo(vid)}
+                    className={`rcard shrink-0 w-44 sm:w-52 rounded-2xl overflow-hidden bg-[#181416] border text-left cursor-pointer group ${
+                      isActive ? "on opacity-100" : "border-white/10 opacity-75 hover:opacity-100 hover:border-[#c9ab6c]/45"
+                    }`}
+                  >
+                    <div className="relative aspect-video w-full bg-[#110b0f] overflow-hidden">
+                      <img
+                        src={vid.thumbnail}
+                        alt={vid.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                      <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-mono text-[#dcc489] border border-white/10">
+                        {vid.duration}
+                      </span>
+                      {isActive && (
+                        <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#c9ab6c] text-[#161214] text-[8px] font-semibold uppercase tracking-wider">
+                          Playing
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-2.5 space-y-0.5">
+                      <div className="text-[11px] font-medium font-serif-luxury text-[#f3ede4] truncate">
+                        {vid.title}
+                      </div>
+                      <div className="text-[9px] text-[#c9ab6c]/80 truncate">
+                        {vid.category}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

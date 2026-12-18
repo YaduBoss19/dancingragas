@@ -8,14 +8,43 @@ export default function Navbar() {
   const { currentPage, navigateTo, authUser, userRole, setIsAuthModalOpen, handleLogout, siteContent } = useAcademy();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+      if (window.scrollY < 120) {
+        setActiveSection("");
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Scroll-spy for home page sections (.nl.act gold underline matching (7).html)
+  useEffect(() => {
+    if (currentPage !== "home") {
+      return;
+    }
+
+    const targets = ["about-artist", "services-section", "gallery-section", "book-trial", "contact-section"];
+    const elements = targets.map((id) => document.getElementById(id)).filter(Boolean);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-42% 0px -48% 0px", threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [currentPage]);
 
   // Prevent background scroll when mobile drawer is open
   useEffect(() => {
@@ -128,21 +157,19 @@ export default function Navbar() {
           {/* Editorial Desktop Nav Links */}
           <div className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => {
-              const isActive = currentPage === link.id;
+              const isActive =
+                currentPage === link.id || (currentPage === "home" && activeSection === link.target);
               return (
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link)}
-                  className={`relative px-4 py-2 rounded-full text-[11px] font-medium tracking-[0.14em] uppercase transition-all duration-200 cursor-pointer ${
+                  className={`nl relative px-4 py-2 rounded-full text-[11px] font-medium tracking-[0.14em] uppercase transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "text-[#161214] bg-[#c9ab6c]/15"
-                      : "text-[#5b6478] hover:text-[#161214] hover:bg-[#c9ab6c]/10"
+                      ? "act text-[#161214] bg-[#c9ab6c]/12"
+                      : "text-[#5b6478] hover:text-[#161214] hover:bg-[#c9ab6c]/8"
                   }`}
                 >
                   <span>{link.label}</span>
-                  {isActive && (
-                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#b99a5e] rounded-full" />
-                  )}
                 </button>
               );
             })}

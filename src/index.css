@@ -889,3 +889,265 @@
   animation: preCaptionReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
 
+/* ─── HERO STAGE ENTRANCE (.in1), KEN BURNS (.hs), AND SPOTLIGHT ── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.in1 {
+  opacity: 0;
+  animation: rise 1s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+}
+
+.hs {
+  opacity: 0;
+  transform: scale(1.07);
+  transition: opacity 1.35s ease, transform 9s ease-out;
+  will-change: opacity, transform;
+}
+
+.hs.on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-spotlight {
+  position: relative;
+}
+
+.hero-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 38%),
+    rgba(212, 175, 55, 0.085),
+    transparent 62%
+  );
+  transition: opacity 0.4s ease;
+}
+
+/* ─── NAVBAR UNDERLINE (.nl) ─────────────────────────────── */
+.nl {
+  position: relative;
+}
+
+.nl::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #c9ab6c, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.16, 0.84, 0.3, 1);
+}
+
+.nl:hover::after,
+.nl.act::after {
+  transform: scaleX(1);
+}
+
+/* ─── LIVING LINEAGE CONNECTOR (.lin) ─────────────────────── */
+.lin {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .lin::before {
+    content: "";
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    top: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(185, 154, 94, 0.55), rgba(185, 154, 94, 0.55), transparent);
+    pointer-events: none;
+  }
+}
+
+/* ─── FOUR PATHS EXPANDING DISCIPLINE PANELS (.dsp) ───────── */
+.dsp {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dsp-panel {
+  position: relative;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(201, 171, 108, 0.25);
+  transition: flex 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), min-height 0.5s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.dsp-panel:hover,
+.dsp-panel.active {
+  border-color: rgba(212, 175, 55, 0.58);
+  box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.75);
+}
+
+@media (min-width: 900px) {
+  .dsp {
+    flex-direction: row;
+    height: 410px;
+  }
+  .dsp-panel {
+    flex: 1;
+    min-width: 0;
+  }
+  .dsp-panel:hover,
+  .dsp-panel.active {
+    flex: 2.8;
+  }
+}
+
+.dsp-ripple {
+  position: absolute;
+  inset: -40%;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.16, 0.84, 0.3, 1);
+}
+
+.dsp-panel:hover .dsp-ripple,
+.dsp-panel.active .dsp-ripple {
+  transform: scale(1.08);
+}
+
+/* ─── WAYS TO LEARN & STEP NUMERALS (.way, .num) ─────────── */
+.way {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 2px solid #c9ab6c;
+  border-radius: 1.4rem;
+  box-shadow: 0 20px 44px -34px rgba(42, 15, 28, 0.25);
+  transition: transform 0.4s cubic-bezier(0.16, 0.84, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.way:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 54px -30px rgba(42, 15, 28, 0.36);
+}
+
+.num-grad {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 500;
+  background: linear-gradient(180deg, #b99a5e 15%, rgba(185, 154, 94, 0.22) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── PERFORMANCE THEATER & SNAP THUMB RAIL (.theater, .rail) ─ */
+@keyframes swp {
+  from {
+    opacity: 0.35;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.theater-swap {
+  animation: swp 0.55s cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+}
+
+.tplay {
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #f3dc92, #b99a5e);
+  color: #161214;
+  box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.2), 0 18px 36px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s cubic-bezier(0.16, 0.84, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.tmain:hover .tplay {
+  transform: scale(1.07);
+  box-shadow: 0 0 0 12px rgba(212, 175, 55, 0.26), 0 22px 42px rgba(0, 0, 0, 0.6);
+}
+
+.rail {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rcard {
+  scroll-snap-align: center;
+  transition: transform 0.35s cubic-bezier(0.16, 0.84, 0.3, 1), border-color 0.3s ease, opacity 0.3s ease;
+}
+
+.rcard.on {
+  border-color: #dcc489 !important;
+  box-shadow: 0 0 0 1px rgba(220, 196, 137, 0.55), 0 18px 32px -18px rgba(201, 171, 108, 0.45);
+  transform: translateY(-2px);
+}
+
+/* ─── ADMISSIONS 3-STEP BOOKING WIZARD (.stp, .sl) ─────────── */
+.sl {
+  transition: all 0.25s ease;
+}
+
+.sl.on {
+  background: linear-gradient(135deg, rgba(201, 171, 108, 0.24), rgba(201, 171, 108, 0.1));
+  border-color: #dcc489;
+  color: #f3dc92;
+  box-shadow: 0 0 0 1px rgba(220, 196, 137, 0.35);
+}
+
+/* ─── FLOATING CONSULTATION PILL (.fab) ────────────────────── */
+.fab-consult {
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 0.84, 0.3, 1);
+}
+
+.fab-consult.hide {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in1 {
+    opacity: 1 !important;
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .hs,
+  .hs.on {
+    transition: opacity 0.2s linear !important;
+    transform: scale(1) !important;
+  }
+  .dsp-panel,
+  .way,
+  .rcard,
+  .tplay {
+    transition: none !important;
+  }
+}
+
+

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { useAcademy } from "../context/AcademyContext";
 import AnimatedSection from "../components/AnimatedSection";
 import CinematicReelsShowcase from "../components/CinematicReelsShowcase";
@@ -9,11 +9,13 @@ import SacredMandalaScroll from "../components/SacredMandalaScroll";
 import StageSpotlightOverlay from "../components/StageSpotlightOverlay";
 import AnnouncementsTicker from "../components/AnnouncementsTicker";
 import HeroSlideshow from "../components/HeroSlideshow";
+import RecognitionStrip from "../components/RecognitionStrip";
+import FourPathsShowcase from "../components/FourPathsShowcase";
 import AcademyNewsAndEvents from "../components/AcademyNewsAndEvents";
 import { playGhungrooChime } from "../utils/talamAudio";
 import { EditableText, EditableMedia } from "../components/LiveVisualEditor";
 import { FAQS, TESTIMONIALS } from "../data/initialData";
-import WhatsAppIcon from "../components/WhatsAppIcon";
+import AdmissionsWizard from "../components/AdmissionsWizard";
 import InstagramIcon from "../components/InstagramIcon";
 import {
   ArrowRight,
@@ -21,8 +23,7 @@ import {
   Send,
   ChevronDown,
   UserCheck,
-  Compass,
-  CheckCircle2
+  Compass
 } from "lucide-react";
 
 export default function Home() {
@@ -44,70 +45,43 @@ export default function Home() {
   const col2Loop = col2Stories.length > 0 ? [...col2Stories, ...col2Stories] : [...col1Stories, ...col1Stories];
   const mobileStoriesLoop = [...(activeTestimonials || []), ...(activeTestimonials || [])];
 
-  // Booking Form State
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    discipline: "Online Bharatanatyam Diploma Course",
-    level: "Complete Beginner (No prior experience)",
-    preferredTime: "Weekday Evening",
-    timezone: "Europe / Georgia (GET)",
-    notes: ""
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedSuccess, setSubmittedSuccess] = useState(false);
+  // Preselected Discipline synced with FourPaths / Courses / Events -> 3-Step Admissions Wizard
+  const [selectedBookingDiscipline, setSelectedBookingDiscipline] = useState(
+    "Online Bharatanatyam Diploma Course"
+  );
 
   // FAQ Accordion State
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const [showAllFaqs, setShowAllFaqs] = useState(false);
 
+  // Hero Spotlight & Smooth Parallax Refs
+  const heroSectionRef = useRef(null);
+  const haloLayerRef = useRef(null);
+  const sparksLayerRef = useRef(null);
+  const parallaxRafRef = useRef(null);
 
-  const handleFormChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const handleHeroMouseMove = (e) => {
+    const heroEl = heroSectionRef.current;
+    if (!heroEl) return;
+    const rect = heroEl.getBoundingClientRect();
+    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+    const dx = (xPct - 50) / 50;
+    const dy = (yPct - 50) / 50;
+
+    if (parallaxRafRef.current) cancelAnimationFrame(parallaxRafRef.current);
+    parallaxRafRef.current = requestAnimationFrame(() => {
+      heroEl.style.setProperty("--mx", `${xPct.toFixed(2)}%`);
+      heroEl.style.setProperty("--my", `${yPct.toFixed(2)}%`);
+      if (haloLayerRef.current) {
+        haloLayerRef.current.style.transform = `translate3d(${(-dx * 22).toFixed(1)}px, ${(-dy * 18).toFixed(1)}px, 0)`;
+      }
+      if (sparksLayerRef.current) {
+        sparksLayerRef.current.style.transform = `translate3d(${(-dx * 10).toFixed(1)}px, ${(-dy * 8).toFixed(1)}px, 0)`;
+      }
+    });
   };
 
-  const handleBookingSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.phone) {
-      showToast("Please provide your name, email, and contact number.", "error");
-      return;
-    }
-
-    playGhungrooChime();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      addEnquiry({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        studentName: formData.name,
-        type: "Audition & Consultation",
-        course: formData.discipline,
-        discipline: formData.discipline,
-        skillLevel: formData.level,
-        preferredTime: `${formData.preferredTime} (${formData.timezone})`,
-        branch: "Online Video Audition & Consultation",
-        courseInterest: formData.discipline,
-        notes: `Level: ${formData.level} | Preferred Time: ${formData.preferredTime} (${formData.timezone}) | Goals: ${formData.notes || "None specified"}`,
-        status: "New Lead",
-        date: new Date().toISOString().split("T")[0]
-      });
-
-      setIsSubmitting(false);
-      setSubmittedSuccess(true);
-      playGhungrooChime();
-      showToast("Your trial request has been submitted! Dr. Malavika will confirm your slot shortly.", "success");
-    }, 600);
-  };
-
-  const openWhatsAppBooking = () => {
-    playGhungrooChime();
-    const msg = `Hello Dr. Malavika! I would like to book a trial session.%0A%0A*Name:* ${formData.name || "Student"}%0A*Discipline:* ${formData.discipline}%0A*Level:* ${formData.level}%0A*Preferred Time:* ${formData.preferredTime}`;
-    const url = `https://wa.me/${academyInfo.whatsappNumber.replace(/[^0-9]/g, "")}?text=${msg}`;
-    window.open(url, "_blank");
-  };
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -117,7 +91,7 @@ export default function Home() {
   };
 
   const selectServiceForBooking = (serviceTitle) => {
-    setFormData((prev) => ({ ...prev, discipline: serviceTitle }));
+    setSelectedBookingDiscipline(serviceTitle);
     scrollToSection("book-trial");
   };
 
@@ -126,7 +100,7 @@ export default function Home() {
       {/* ─────────────────────────────────────────────────────────────
           1. CINEMATIC HERO SECTION: Full-Bleed Performance Video Background
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[100dvh] lg:min-h-[88vh] flex flex-col justify-center pt-8 xs:pt-10 sm:pt-14 lg:pt-16 pb-5 xs:pb-6 sm:pb-8 px-3.5 sm:px-6 lg:px-8 border-b border-[#c9ab6c]/25 overflow-hidden bg-[#110b0f] text-[#f3ede4]">
+      <section ref={heroSectionRef} onMouseMove={handleHeroMouseMove} className="hero-spotlight relative min-h-[100dvh] lg:min-h-[88vh] flex flex-col justify-center pt-8 xs:pt-10 sm:pt-14 lg:pt-16 pb-5 xs:pb-6 sm:pb-8 px-3.5 sm:px-6 lg:px-8 border-b border-[#c9ab6c]/25 overflow-hidden bg-[#110b0f] text-[#f3ede4]">
         {/* Full-Bleed Ambient Performance Video Background */}
         <EditableMedia
           section="hero"
@@ -145,17 +119,17 @@ export default function Home() {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#FAF7F2] via-[#110b0f]/70 to-transparent pointer-events-none z-10" />
 
         {/* Stage Gold Particles Background Canvas & Parallax Sacred Temple Yantra */}
-        <GoldParticlesCanvas count={42} className="opacity-75 z-10" />
+        <div ref={sparksLayerRef} className="absolute inset-0 pointer-events-none z-10 transition-transform duration-300 ease-out will-change-transform"><GoldParticlesCanvas count={42} className="opacity-75 z-10" /></div>
         <div className="absolute -right-24 -top-20 pointer-events-none z-10">
-          <SacredMandalaScroll className="opacity-[0.09]" size={640} />
+          <div ref={haloLayerRef} className="transition-transform duration-300 ease-out will-change-transform"><SacredMandalaScroll className="opacity-[0.09]" size={640} /></div>
         </div>
 
         <div className="max-w-7xl mx-auto relative z-20 w-full space-y-4 xs:space-y-5 sm:space-y-8 lg:space-y-10 my-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-14 items-center">
             {/* Left Headline & Pitch */}
             <AnimatedSection animation="fade-up" className="lg:col-span-7 text-left space-y-3 xs:space-y-4 sm:space-y-5">
-              <div className="eyebrow-gold !text-[10px] sm:!text-[11px] flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-[#c9ab6c]" /><span>DancingRagas &bull; Online &amp; Studio Academy</span></div>
-              <h1 className="text-2xl xs:text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium tracking-tight text-[#f3ede4] leading-[1.08] font-serif-luxury drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+              <div className="in1 eyebrow-gold !text-[10px] sm:!text-[11px] flex items-center gap-2" style={{ animationDelay: "0.45s" }}><span className="w-1.5 h-1.5 rounded-full bg-[#c9ab6c]" /><span>DancingRagas &bull; Online &amp; Studio Academy</span></div>
+              <h1 className="in1 text-2xl xs:text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium tracking-tight text-[#f3ede4] leading-[1.08] font-serif-luxury drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]" style={{ animationDelay: "0.6s" }}>
                 <EditableText section="hero" field="titleLine1" defaultValue="Your Passion." /> <br />
                 <EditableText section="hero" field="titleLine2" defaultValue="Your Pace." /> <br />
                 <span className="italic gt">
@@ -169,11 +143,11 @@ export default function Home() {
                 field="subtitle"
                 defaultValue="A personal space for dance, music, and creative expression. Master Bharatanatyam, Carnatic music, or bespoke choreography, through online and studio classes or personalized mentorship mentored personally by Dr. Malavika M. Sunil."
                 multiline={true}
-                className="text-xs xs:text-sm sm:text-base lg:text-lg text-[#f3ede4]/85 leading-relaxed max-w-xl font-light drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] block"
+                className="in1 [animation-delay:0.75s] text-xs xs:text-sm sm:text-base lg:text-lg text-[#f3ede4]/85 leading-relaxed max-w-xl font-light drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] block"
               />
 
               {/* Two Required Prominent CTAs: Explore Classes & Meet the Artist */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+              <div className="in1 [animation-delay:0.9s] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
                 <button
                   onClick={() => {
                     playGhungrooChime();
@@ -202,7 +176,7 @@ export default function Home() {
 
             {/* Right Visual Frame: Interactive Hero Photo Slideshow */}
             <AnimatedSection animation="fade-up" delay={150} className="lg:col-span-5 relative">
-              <HeroSlideshow onPhotoClick={(item) => setLightboxItem(item)} />
+              <div className="in1 [animation-delay:0.7s]"><HeroSlideshow /></div>
             </AnimatedSection>
           </div>
 
@@ -216,7 +190,7 @@ export default function Home() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="p-2.5 xs:p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-[#d4af37]/20 hover:border-[#c9ab6c]/55 transition-all duration-300 hover:-translate-y-0.5 group text-left"
+                className="in1 p-2.5 xs:p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-[#d4af37]/20 hover:border-[#c9ab6c]/55 transition-all duration-300 hover:-translate-y-0.5 group text-left" style={{ animationDelay: `${0.88 + idx * 0.09}s` }}
               >
                 <div className="eyebrow-gold !text-[9px] xs:!text-[10px] mb-1">
                   {item.tag}
@@ -237,6 +211,7 @@ export default function Home() {
           INSTITUTIONAL ANNOUNCEMENTS TICKER (SH College Inspired)
       ───────────────────────────────────────────────────────────── */}
       <AnnouncementsTicker onAnnouncementClick={scrollToSection} />
+      <RecognitionStrip />
 
       {/* ─────────────────────────────────────────────────────────────
           2. THE CURATOR'S MASTER-PROFILE: Meet the Artist & 21-Year Journey
@@ -246,6 +221,7 @@ export default function Home() {
       {/* ─────────────────────────────────────────────────────────────
           4. INTERACTIVE 8 SERVICE CARDS: Dedicated Identities & WhatsApp Actions
       ───────────────────────────────────────────────────────────── */}
+      <FourPathsShowcase onSelectPath={selectServiceForBooking} />
       <InteractiveServiceCards onSelectServiceForBooking={selectServiceForBooking} />
 
       
@@ -258,7 +234,8 @@ export default function Home() {
       {/* ─────────────────────────────────────────────────────────────
           5. THE LEARNING EXPERIENCE: The Process Explained
       ───────────────────────────────────────────────────────────── */}
-      <section className="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 border-b border-[#eadfce] bg-[#FAF7F2]">
+      <section className="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 border-b border-[#eadfce] bg-[#FAF7F2] relative overflow-hidden">
+        <SacredMandalaScroll className="absolute -left-24 top-1/2 -translate-y-1/2 opacity-[0.045]" size={460} />
         <div className="max-w-7xl mx-auto space-y-8 sm:space-y-12">
           <AnimatedSection animation="fade-up" className="text-center max-w-2xl mx-auto space-y-3">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#161214] font-serif-luxury">
@@ -299,11 +276,11 @@ export default function Home() {
             ].map((step, idx) => (
               <AnimatedSection
                 key={step.step}
-                delay={idx * 60}
+                delay={idx * 90}
                 className="card-editorial p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="text-2xl font-medium text-[#b99a5e] font-serif-luxury mb-3">
+                  <div className="num-grad mb-3">
                     {step.step}
                   </div>
                   <h4 className="text-base font-medium text-[#161214] font-serif-luxury mb-1.5">{step.title}</h4>
@@ -544,191 +521,14 @@ export default function Home() {
             </div>
           </AnimatedSection>
 
-          {/* Form Card */}
-          <div className="dkcard rounded-[1.8rem] p-6 sm:p-10 shadow-2xl text-left relative overflow-hidden">
-            {submittedSuccess ? (
-              <div className="text-center py-8 space-y-4">
-                <div className="w-16 h-16 rounded-full bg-[#B99A63]/20 text-[#B99A63] flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-8 h-8 text-[#B99A63]" />
-                </div>
-                <h3 className="text-2xl font-bold font-serif-luxury text-[#F5F0E8]">
-                  Trial Request Received!
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-                  Thank you, <strong>{formData.name}</strong>. Dr. Malavika has received your request for <strong>{formData.discipline}</strong>. You will receive an email and WhatsApp confirmation to finalize your exact video session slot.
-                </p>
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-                  <button
-                    onClick={openWhatsAppBooking}
-                    className="silk-zari-btn px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 tap-bounce"
-                  >
-                    <WhatsAppIcon className="w-4 h-4" />
-                    <span>Confirm Instantly via WhatsApp</span>
-                  </button>
-                  <button
-                    onClick={() => setSubmittedSuccess(false)}
-                    className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs"
-                  >
-                    Submit Another Request
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleBookingSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Student Name */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
-                      Student's Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleFormChange}
-                      placeholder="e.g. Ananya Nair"
-                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
-                    />
-                  </div>
-
-                  {/* Email */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleFormChange}
-                      placeholder="e.g. ananya@example.com"
-                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Phone / WhatsApp */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
-                      Phone / WhatsApp (with country code) *
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      required
-                      value={formData.phone}
-                      onChange={handleFormChange}
-                      placeholder="+1 (555) 000-0000"
-                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
-                    />
-                  </div>
-
-                  {/* Discipline Selector */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
-                      Discipline of Interest *
-                    </label>
-                    <select
-                      name="discipline"
-                      value={formData.discipline}
-                      onChange={handleFormChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
-                    >
-                      <optgroup label="Courses We Offer (5)">
-                        <option value="Online Bharatanatyam Diploma Course">Online Bharatanatyam Diploma Course</option>
-                        <option value="Online Bharatanatyam Non-Diploma Classes">Online Bharatanatyam Non-Diploma Classes</option>
-                        <option value="Online Carnatic Music Classes">Online Carnatic Music Classes</option>
-                        <option value="Online Semi-Classical Bollywood Dance Classes">Online Semi-Classical Bollywood Dance Classes</option>
-                        <option value="60-Day Fitness Program">60-Day Fitness Program</option>
-                      </optgroup>
-                      <optgroup label="Other Services We Offer (6)">
-                        <option value="Event-Based Stage Show Choreography">Event-Based Stage Show Choreography</option>
-                        <option value="Wedding Choreography">Wedding Choreography</option>
-                        <option value="One-Day Dance Workshops">One-Day Dance Workshops</option>
-                        <option value="Three-Day Dance Workshops">Three-Day Dance Workshops</option>
-                        <option value="Competition-Based Choreography">Competition-Based Choreography</option>
-                        <option value="Corporate Event Stage Shows">Corporate Event Stage Shows</option>
-                      </optgroup>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Experience Level */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
-                      Current Experience Level
-                    </label>
-                    <select
-                      name="level"
-                      value={formData.level}
-                      onChange={handleFormChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
-                    >
-                      <option value="Complete Beginner (No prior experience)">Complete Beginner (Starting from zero)</option>
-                      <option value="Some Prior Lessons (Basic Adavus / Sarali Varisais)">Some Prior Lessons (Basic foundation)</option>
-                      <option value="Intermediate Dancer / Singer">Intermediate (Seeking refinement & repertoire)</option>
-                      <option value="Advanced / Arangetram / Stage Performer">Advanced / Arangetram / Stage Performer</option>
-                    </select>
-                  </div>
-
-                  {/* Preferred Time Slot */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
-                      Preferred Session Time
-                    </label>
-                    <select
-                      name="preferredTime"
-                      value={formData.preferredTime}
-                      onChange={handleFormChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#110b0f]/90 border border-[#c9ab6c]/25 text-[#f3ede4] text-sm focus:outline-none focus:border-[#c9ab6c] transition-colors"
-                    >
-                      <option value="Weekday Morning">Weekday Morning</option>
-                      <option value="Weekday Afternoon">Weekday Afternoon</option>
-                      <option value="Weekday Evening">Weekday Evening</option>
-                      <option value="Weekend Morning">Weekend Morning</option>
-                      <option value="Weekend Afternoon / Evening">Weekend Afternoon / Evening</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Goals & Message */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-300 uppercase tracking-wider block">
-                    Your Creative Goals & Questions (Optional)
-                  </label>
-                  <textarea
-                    name="notes"
-                    rows={3}
-                    value={formData.notes}
-                    onChange={handleFormChange}
-                    placeholder="e.g. Preparing for a family sangeet, starting Bharatanatyam as an adult beginner, or seeking posture-safe training..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#151515] border border-[#A9A49D]/30 text-white text-sm focus:outline-none focus:border-[#B99A63]"
-                  />
-                </div>
-
-                <div className="pt-2 flex flex-col sm:flex-row items-center gap-4">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="btn-calm-gold w-full sm:flex-1 py-4 rounded-full text-sm sm:text-base shadow-xl transition-all cursor-pointer flex items-center justify-center gap-2 tap-bounce disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <span>Sending Request...</span>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4 text-[#151515]" />
-                        <span>Submit Booking Request</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
+          {/* 3-Step Interactive Booking Wizard */}
+          <AdmissionsWizard
+            selectedDiscipline={selectedBookingDiscipline}
+            onDisciplineChange={setSelectedBookingDiscipline}
+            academyInfo={academyInfo}
+            addEnquiry={addEnquiry}
+            showToast={showToast}
+          />
         </div>
       </section>
       </StageSpotlightOverlay>

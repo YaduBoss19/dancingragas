@@ -84,8 +84,12 @@ export default function AnimatedSection({
   return (
     <Component
       ref={ref}
-      style={delayStyle}
-      className={`transition-all duration-700 ease-out will-change-transform will-change-opacity ${animationClasses} ${className}`}
+      style={{
+        transitionTimingFunction: "cubic-bezier(0.16, 0.84, 0.3, 1)",
+        transitionDuration: "1100ms",
+        ...delayStyle
+      }}
+      className={`transition-all will-change-transform will-change-opacity ${animationClasses} ${className}`}
       {...props}
     >
       {children}

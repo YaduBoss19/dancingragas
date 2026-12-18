@@ -451,6 +451,65 @@ export default function CuratorMasterProfile() {
           </AnimatedSection>
         </div>
       </div>
+        {/* ═══ A LIVING LINEAGE: I → II → III Three-Generation Connector (.lin) ═══ */}
+        <AnimatedSection animation="fade-up" className="max-w-7xl mx-auto relative z-10 mt-14 sm:mt-20 pt-12 sm:pt-14 border-t border-[#eadfce]">
+          <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12 space-y-2">
+            <div className="eyebrow">Parampara &amp; Continuity</div>
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-medium font-serif-luxury text-[#161214]">
+              A Living <span className="italic gt-light">Lineage</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-[#5b6478]">
+              Continuous transmission of rhythm, raga, and temple movement from master teachers to the present studio.
+            </p>
+          </div>
+
+          <div className="lin grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative z-10">
+            {[
+              {
+                numeral: "I",
+                name: "Dr. Sunil Nellay",
+                role: "Father & Master Bharatanatyam Guru",
+                detail: "Founder-preceptor of Nellay Nrithya Kalalayam — grounding movement in pure Adavu geometry, Tala precision, and unbroken Gurukula discipline."
+              },
+              {
+                numeral: "II",
+                name: "Resmi Narayanan",
+                role: "Mother & Hereditary Vocal Preceptor",
+                detail: "Instilling foundational Carnatic shruti resonance, swara clarity, and lyrical bhavam from early childhood so movement always breathes with music."
+              },
+              {
+                numeral: "III",
+                name: "Dr. Malavika M. Sunil",
+                role: "Artist-Physician & Studio Director",
+                detail: "Uniting 21+ years of Bharatanatyam, 16+ years of Carnatic vocal, CCRT National Scholarship, cinema abhinaya, and MBBS anatomy for students worldwide."
+              }
+            ].map((gen, idx) => (
+              <AnimatedSection
+                key={gen.numeral}
+                animation="fade-up"
+                delay={idx * 90}
+                className="flex flex-col items-center text-center space-y-3 px-2"
+              >
+                <div className="w-14 h-14 rounded-full bg-[#FAF7F2] border border-[#c9ab6c] shadow-[0_0_0_5px_rgba(201,171,108,0.14)] flex items-center justify-center font-serif-luxury text-xl font-medium text-[#8a6a2c] relative z-10">
+                  {gen.numeral}
+                </div>
+                <div className="card-editorial p-5 sm:p-6 w-full flex-1 flex flex-col justify-between space-y-2 text-center">
+                  <div className="space-y-1">
+                    <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8a6a2c]">
+                      {gen.role}
+                    </div>
+                    <h4 className="text-lg sm:text-xl font-medium font-serif-luxury text-[#161214]">
+                      {gen.name}
+                    </h4>
+                  </div>
+                  <p className="text-xs text-[#5b6478] leading-relaxed">
+                    {gen.detail}
+                  </p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </AnimatedSection>
     </section>
   );
 }
